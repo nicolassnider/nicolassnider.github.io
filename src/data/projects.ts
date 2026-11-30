@@ -23,6 +23,9 @@ export interface Project {
 
 // Shared URLs
 const URLS = {
+  debugAndDragons: {
+    github: 'https://github.com/nicolassnider/debug-and-dragons_public'
+  },
   hiringAudit: {
     github: 'https://github.com/nicolassnider/contratacion_public',
     demo: 'https://contrataciondev.netlify.app/'
@@ -175,6 +178,28 @@ export const projects: Record<'en' | 'es', Project[]> = {
       demoLinks: [
         { label: 'Interactive Case Study', url: URLS.hiringAudit.demo }
       ]
+    },
+    {
+      id: 'debug-and-dragons',
+      title: 'Debug And Dragons (Debug & Dragons)',
+      summary: 'Real-time multi-agent tabletop role-playing game (TTRPG) observability platform featuring dual-stream telemetry, deterministic rules execution, atomic JSON diff state mutations, and human-in-the-loop interventions.',
+      category: 'web',
+      image: '/images/debug_dragons_cover.png',
+      tags: ['FastAPI', 'Python', 'LangGraph', 'React 19', 'TypeScript', 'Pydantic v2', 'Tailwind CSS', 'Multi-Agent'],
+      features: [
+        'Dual-stream architecture decoupling public player narrative from deep technical telemetry',
+        'Zero-hallucination deterministic mechanics delegating dice rolls and math to typed tool sandboxes',
+        'Path-addressed atomic JSON diffs for world state mutations enabling time-travel debugging',
+        'Strict context isolation preventing private agent character sheets and secrets from leaking into public scenes',
+        'Human-in-the-loop (HITL) checkpoints via cyclic LangGraph turn orchestrator'
+      ],
+      caseStudy: {
+        problem: 'Multi-agent LLM systems often suffer from arithmetic hallucinations during rule adjudication, catastrophic context leakage between autonomous agents, and opaque reasoning without reproducible state.',
+        contribution: 'Architected the domain event schema in Pydantic v2, engineered the isolated ContextAssembler boundaries, and designed the immutable dual-stream telemetry and state diff protocols.',
+        solution: 'Developed an asynchronous FastAPI backend paired with LangGraph cyclic turn state graphs, strict deterministic rules sandboxing (d20 library), and a React 19 / Zustand live console for real-time telemetry streaming.',
+        result: 'Achieved 100% deterministic rule evaluations, zero narrative context leakage across isolated agent sheets, and sub-second live telemetry streaming for interactive TTRPG sessions.'
+      },
+      githubUrl: URLS.debugAndDragons.github
     },
     {
       id: 'gupcheck',
@@ -386,6 +411,28 @@ export const projects: Record<'en' | 'es', Project[]> = {
       demoLinks: [
         { label: 'Caso de Estudio en Vivo', url: URLS.hiringAudit.demo }
       ]
+    },
+    {
+      id: 'debug-and-dragons',
+      title: 'Debug And Dragons (Debug & Dragons)',
+      summary: 'Plataforma de observabilidad y orquestación multi-agente en tiempo real para juegos de rol de mesa (TTRPG), con desacoplamiento de doble flujo, mecánicas determinísticas, mutaciones por diffs JSON e intervención humana en el bucle.',
+      category: 'web',
+      image: '/images/debug_dragons_cover.png',
+      tags: ['FastAPI', 'Python', 'LangGraph', 'React 19', 'TypeScript', 'Pydantic v2', 'Tailwind CSS', 'Multi-Agente'],
+      features: [
+        'Arquitectura de doble flujo que separa la narrativa pública de la telemetría técnica privada',
+        'Mecánicas determinísticas sin alucinaciones delegando tiradas de dados y cálculos a sandboxes tipados',
+        'Mutaciones atómicas de estado mediante diffs JSON direccionados por path para replay y auditoría',
+        'Aislamiento estricto de contexto que previene fugas de hojas de personaje y secretos',
+        'Intervención humana en el bucle (HITL) mediante puntos de control en grafo cíclico LangGraph'
+      ],
+      caseStudy: {
+        problem: 'Los sistemas multi-agente basados en LLMs sufren de alucinaciones aritméticas en el cálculo de reglas, fugas cognitivas entre agentes autónomos y opacidad en la toma de decisiones sin trazabilidad de estado.',
+        contribution: 'Diseñé el esquema de eventos de dominio con Pydantic v2, construí el motor de aislamiento y ensamblaje de contexto (ContextAssembler) y definí los protocolos de telemetría de doble flujo y mutaciones inmutables.',
+        solution: 'Implementé un backend asíncrono en FastAPI acoplado a un grafo cíclico de turnos en LangGraph, un motor determinístico de reglas (d20) y una consola en React 19 con Zustand para visualización reactiva de streams.',
+        result: 'Garantizó 100% de reproducibilidad en tiradas y reglas, cero fugas de contexto privado entre agentes y latencia sub-segundo en la propagación de eventos narrativos y telemetría.'
+      },
+      githubUrl: URLS.debugAndDragons.github
     },
     {
       id: 'gupcheck',
