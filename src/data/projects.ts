@@ -24,7 +24,7 @@ export interface Project {
 // Shared URLs
 const URLS = {
   hiringAudit: {
-    github: 'https://github.com/nicolassnider/contratacion_relx_public',
+    github: 'https://github.com/nicolassnider/contratacion_public',
     demo: 'https://contrataciondev.netlify.app/'
   },
   obspred: {
