@@ -23,6 +23,13 @@ export interface Project {
 
 // Shared URLs
 const URLS = {
+  hiringAudit: {
+    github: 'https://github.com/nicolassnider/contratacion_public',
+    demo: 'https://contrataciondev.netlify.app/'
+  },
+  obspred: {
+    github: 'https://github.com/nicolassnider/obspred_public'
+  },
   digigym: {
     github: 'https://github.com/nicolassnider/digi-gym_public'
   },
@@ -74,6 +81,27 @@ export const projects: Record<'en' | 'es', Project[]> = {
       githubUrl: URLS.digigym.github
     },
     {
+      id: 'obspred',
+      title: 'Predictive Labor & Education Observatory',
+      summary: 'Predictive intelligence web platform analyzing socioeconomic, labor, and education trends to guide public policies and vocational training across Argentina, Uruguay, and Chile.',
+      category: 'data',
+      image: '/images/obspred_cover.png',
+      tags: ['FastAPI', 'Python', 'Clean Architecture', 'PostgreSQL', 'Docker', 'Data Pipelines'],
+      features: [
+        'Multidimensional Employability Index (0–100) across strategic productive sectors',
+        'Skills Gap Analysis engine contrasting market demand with educational supply',
+        'Automated ingestion pipelines for official APIs (World Bank, ILOSTAT, CEPALSTAT, SIMEL)',
+        'Strict data lineage and zero-imputation policy ensuring maximum methodological transparency'
+      ],
+      caseStudy: {
+        problem: 'Evidence-based decision-making in employment policies and educational planning is severely hindered by fragmented public statistical records and siloed reporting across the region.',
+        contribution: 'Engineered the decoupled backend API in Python/FastAPI using Clean Architecture and SOLID principles, built automated ingestion connectors for international/national data APIs, and designed the relational PostgreSQL schema.',
+        solution: 'Architected a scalable, modular RESTful platform integrating live statistical feeds, semantic standardization of occupational taxonomies (ISCO/CIUO), and an auditable employability score computation engine.',
+        result: 'Centralized key indicators across 5 strategic sectors and 20 prioritized occupations into actionable, auditable dashboards for public policymakers and educational planners.'
+      },
+      githubUrl: URLS.obspred.github
+    },
+    {
       id: 'corner-click',
       title: 'Corner Click - ITF Tournament App',
       summary: 'A comprehensive web application designed for managing ITF Taekwondo tournaments with live, low-latency scoring.',
@@ -122,6 +150,30 @@ export const projects: Record<'en' | 'es', Project[]> = {
       demoLinks: [
         { label: 'Looker Studio Dashboard', url: URLS.biConsulting.lookerStudio },
         { label: 'Deliverables & Slides (Drive)', url: URLS.biConsulting.drive }
+      ]
+    },
+    {
+      id: 'hiring-compliance-audit',
+      title: 'Forensic Hiring Analytics & Compliance Audit',
+      summary: 'Data analytics case study and forensic audit on an international enterprise hiring process, modeling purchasing power depreciation via Banxico API and mapping corporate compliance risks.',
+      category: 'data',
+      image: '/images/hiring_audit_cover.png',
+      tags: ['Data Analytics', 'Banxico API', 'Financial Modeling', 'Process Mining', 'Compliance Audit', 'TypeScript'],
+      features: [
+        'Live integration with Banco de México (Banxico SIE API) for official inflation (INPC) time-series',
+        'Quantitative econometric compensation deflator and real-time salary adjustment calculator',
+        'Forensic process mining structuring +220 days and 90+ verified communications into an auditable event log',
+        'Corporate risk matrix systematically classifying 8 governance red flags and compliance failures'
+      ],
+      caseStudy: {
+        problem: 'Cross-border enterprise hiring workflows often suffer from operational silos, regulatory opacity, and procedural delays, causing salary depreciation and legal compliance exposure.',
+        contribution: 'Architected the forensic audit model, integrated live macroeconomic APIs, engineered the econometric compensation deflator, and developed the interactive analytical platform.',
+        solution: 'Built an interactive data platform featuring native SVG Spline Bézier inflation curves, dynamic salary purchasing power simulators, and multi-entity organizational bottleneck mapping.',
+        result: 'Transformed 90+ unstructured communications into an auditable business intelligence dashboard, quantifying cumulative opportunity loss and demonstrating proactive compliance risk mitigation.'
+      },
+      githubUrl: URLS.hiringAudit.github,
+      demoLinks: [
+        { label: 'Interactive Case Study', url: URLS.hiringAudit.demo }
       ]
     },
     {
@@ -240,6 +292,27 @@ export const projects: Record<'en' | 'es', Project[]> = {
       githubUrl: URLS.digigym.github
     },
     {
+      id: 'obspred',
+      title: 'Observatorio Predictivo Laboral y Educativo',
+      summary: 'Plataforma web de inteligencia prospectiva desarrollada con el Gobierno de la Ciudad de Buenos Aires (innova.lab) para anticipar tendencias de empleo, brechas de habilidades y orientar políticas públicas en Argentina, Uruguay y Chile.',
+      category: 'data',
+      image: '/images/obspred_cover.png',
+      tags: ['FastAPI', 'Python', 'Clean Architecture', 'PostgreSQL', 'Docker', 'Data Pipelines'],
+      features: [
+        'Índice de Empleabilidad multidimensional (0–100) en sectores productivos estratégicos',
+        'Motor de detección temprana de brechas de habilidades (demanda laboral vs. oferta formativa)',
+        'Pipelines automatizados de ingesta para APIs oficiales (Banco Mundial, OIT/ILOSTAT, CEPALSTAT, SIMEL)',
+        'Trazabilidad metodológica estricta y principio de honestidad del dato sin imputaciones arbitrarias'
+      ],
+      caseStudy: {
+        problem: 'La toma de decisiones en formación y empleo se ve obstaculizada por la fragmentación de datos oficiales y la falta de taxonomías homogéneas entre organismos regionales.',
+        contribution: 'Diseñé e implementé la arquitectura backend con FastAPI y Python bajo Clean Architecture y principios SOLID, construí los conectores de ingesta a APIs oficiales y modelé la base de datos relacional en PostgreSQL.',
+        solution: 'Desarrollé una API modular y escalable con controladores delgados, persistencia asíncrona, validación estricta de contratos con Pydantic y armonización semántica de clasificaciones internacionales (CIUO/ISCO).',
+        result: 'Consolidación de métricas de 5 sectores estratégicos y 20 ocupaciones clave en tableros accionables con linaje verificable, facilitando la toma de decisiones basada en evidencia empírica.'
+      },
+      githubUrl: URLS.obspred.github
+    },
+    {
       id: 'corner-click',
       title: 'Corner Click - App de Torneos ITF',
       summary: 'Una aplicación web integral diseñada para gestionar torneos de Taekwondo ITF con puntuación en vivo y de baja latencia.',
@@ -288,6 +361,30 @@ export const projects: Record<'en' | 'es', Project[]> = {
       demoLinks: [
         { label: 'Dashboard en Looker Studio', url: URLS.biConsulting.lookerStudio },
         { label: 'Entregables y Presentación (Drive)', url: URLS.biConsulting.drive }
+      ]
+    },
+    {
+      id: 'hiring-compliance-audit',
+      title: 'Auditoría Analítica de Contratación & Compliance',
+      summary: 'Estudio de caso forense y plataforma de analítica de datos sobre un proceso de contratación corporativa internacional, modelando pérdida de poder adquisitivo vía API Banxico y matriz de riesgos de compliance.',
+      category: 'data',
+      image: '/images/hiring_audit_cover.png',
+      tags: ['Data Analytics', 'API Banxico', 'Modelado Financiero', 'Process Mining', 'Auditoría Compliance', 'TypeScript'],
+      features: [
+        'Integración en tiempo real con API SIE de Banxico para series oficiales de inflación (INPC)',
+        'Modelado econométrico de deflactación salarial y cálculo dinámico de pérdida de poder adquisitivo',
+        'Minería de procesos forense sobre +220 días de trazabilidad y 90+ comunicaciones formales',
+        'Matriz de gobernanza corporativa clasificando 8 banderas rojas de riesgo y compliance legal'
+      ],
+      caseStudy: {
+        problem: 'Los procesos de contratación corporativa transnacional suelen padecer silos departamentales y dilaciones operativas que generan contingencias de compliance y depreciación salarial.',
+        contribution: 'Diseñé la arquitectura analítica forense, construí la integración a la API de Banxico, modelé las fórmulas econométricas de pérdida salarial y desarrollé la plataforma interactiva.',
+        solution: 'Desarrollé una plataforma analítica en Astro y TypeScript con trazado matemático de curvas Bézier en SVG, simulador dinámico de reajuste salarial y mapeo organizacional de cuellos de botella entre filiales internacionales.',
+        result: 'Consolidación de un expediente forense auditable y tablero de BI que cuantifica el costo de oportunidad, documenta 3 fechas de ingreso fallidas y previene sanciones legales por debida diligencia.'
+      },
+      githubUrl: URLS.hiringAudit.github,
+      demoLinks: [
+        { label: 'Caso de Estudio en Vivo', url: URLS.hiringAudit.demo }
       ]
     },
     {
