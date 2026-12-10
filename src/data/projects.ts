@@ -23,6 +23,12 @@ export interface Project {
 
 // Shared URLs
 const URLS = {
+  pulseNotify: {
+    github: 'https://github.com/nicolassnider/dotnet_react_notifications-public'
+  },
+  usalMlPm: {
+    github: 'https://github.com/nicolassnider/proyecto_investigacion_usal-public'
+  },
   debugAndDragons: {
     github: 'https://github.com/nicolassnider/debug-and-dragons_public'
   },
@@ -62,6 +68,48 @@ const URLS = {
 
 export const projects: Record<'en' | 'es', Project[]> = {
   en: [
+    {
+      id: 'pulse-notify',
+      title: 'PulseNotify — Real-Time Social Notifications',
+      summary: 'Interactive full-stack social notifications platform demonstrating instant WebSocket event delivery, multi-tab synchronization, and atomic concurrency control with .NET SignalR, Astro, React 19, and MongoDB.',
+      category: 'web',
+      image: '/images/pulsenotify_cover.png',
+      tags: ['.NET', 'SignalR', 'MongoDB', 'Astro', 'React 19', 'TypeScript', 'Tailwind CSS', 'Docker'],
+      features: [
+        'Instant real-time alerts and live badge counters for likes, comments, @mentions, and follows',
+        'Per-user SignalR channels with seamless persona switching and cross-tab inbox synchronization',
+        'Atomic MongoDB toggles preventing duplicate notifications and race conditions under concurrent clicks',
+        'Idempotent frontend state reducer with optimistic UI updates and automatic rollback on failure'
+      ],
+      caseStudy: {
+        problem: 'Modern social and collaborative web apps require sub-second notification delivery without page reloads, duplicate alerts from concurrent clicks, or desynchronized unread counters across open browser tabs.',
+        contribution: 'Architected the end-to-end event-driven platform: .NET Minimal API and SignalR hub, atomic MongoDB document toggles, xUnit contract tests, and the Astro + React 19 reactive UI.',
+        solution: 'Combined per-user SignalR groups and global feed broadcasts with conditional atomic MongoDB updates and a centralized, idempotent frontend state reducer supporting optimistic rollbacks.',
+        result: 'Delivered instantaneous multi-tab real-time notifications with zero duplicate alerts under concurrency, full cross-tab read/delete sync, and automated backend and frontend test coverage.'
+      },
+      githubUrl: URLS.pulseNotify.github
+    },
+    {
+      id: 'usal-ml-pm',
+      title: 'ML Project Management Assistant (USAL Thesis v2.0)',
+      summary: 'Explainable Machine Learning decision-support system for software SMEs that recommends the Top-3 best-fit team members for a task using calibrated probabilities and SHAP transparency.',
+      category: 'data',
+      image: '/images/usal_ml_cover.png',
+      tags: ['Python', 'LightGBM', 'SHAP', 'scikit-learn', 'XGBoost', 'Streamlit', 'Machine Learning'],
+      features: [
+        'Top-3 team member recommendations achieving 99.41% Top-3 accuracy and 84.12% CV accuracy with LightGBM',
+        'Local and global SHAP explainability so project managers can audit why each candidate is suggested',
+        'Leakage-free cross-validation and chronological temporal split across 680 historical effort records',
+        'Interactive Streamlit web app modernized from an original 2020 R engineering thesis into Python v2.0'
+      ],
+      caseStudy: {
+        problem: 'Software SMEs frequently assign tasks manually based on intuition, creating workload bottlenecks and skill mismatches, while managers distrust opaque black-box AI recommendations.',
+        contribution: 'Modernized my original USAL Computer Engineering thesis from R (v1.0) into a modular Python v2.0 ML platform, benchmarking 6 algorithms under leakage-free validation and building the SHAP-powered Streamlit UI.',
+        solution: 'Engineered a reproducible scikit-learn and LightGBM pipeline delivering calibrated Top-3 candidate rankings with visual SHAP feature attributions and chronological cold-start evaluation.',
+        result: 'Improved cross-validation accuracy from 79.56% (2020 R baseline) to 84.12% with 99.41% Top-3 accuracy, while empirically proving the need for periodic retraining and human-in-the-loop oversight.'
+      },
+      githubUrl: URLS.usalMlPm.github
+    },
     {
       id: 'digigym',
       title: 'DigiGYM - The Smart Gym',
@@ -295,6 +343,48 @@ export const projects: Record<'en' | 'es', Project[]> = {
     }
   ],
   es: [
+    {
+      id: 'pulse-notify',
+      title: 'PulseNotify — Notificaciones Sociales en Tiempo Real',
+      summary: 'Plataforma fullstack interactiva de notificaciones en tiempo real que demuestra entrega instantánea por WebSockets, sincronización multipestaña y control atómico de concurrencia con .NET SignalR, Astro, React 19 y MongoDB.',
+      category: 'web',
+      image: '/images/pulsenotify_cover.png',
+      tags: ['.NET', 'SignalR', 'MongoDB', 'Astro', 'React 19', 'TypeScript', 'Tailwind CSS', 'Docker'],
+      features: [
+        'Alertas en vivo y contador dinámico para likes, comentarios, menciones @handle y seguidores',
+        'Canales SignalR por usuario con cambio fluido de perfil y sincronización de bandeja entre pestañas',
+        'Operaciones atómicas en MongoDB que evitan notificaciones duplicadas y condiciones de carrera',
+        'Estado idempotente en frontend con actualizaciones optimistas y rollback automático ante errores'
+      ],
+      caseStudy: {
+        problem: 'Las aplicaciones sociales y colaborativas modernas exigen entrega instantánea de notificaciones sin recargar la página, sin alertas duplicadas por clics concurrentes y sin contadores desincronizados entre pestañas.',
+        contribution: 'Diseñé y construí la plataforma completa orientada a eventos: Minimal API en .NET con hub SignalR, operaciones atómicas en MongoDB, pruebas con xUnit e interfaz reactiva en Astro y React 19.',
+        solution: 'Combiné grupos SignalR por usuario y broadcasts globales con actualizaciones condicionales atómicas en MongoDB y un reducer centralizado e idempotente en el frontend con soporte de rollback.',
+        result: 'Entrega instantánea de notificaciones en tiempo real entre múltiples pestañas, cero alertas duplicadas bajo concurrencia, sincronización completa de estado leído/eliminado y pruebas automatizadas.'
+      },
+      githubUrl: URLS.pulseNotify.github
+    },
+    {
+      id: 'usal-ml-pm',
+      title: 'Asistente ML para Dirección de Proyectos (Tesis USAL v2.0)',
+      summary: 'Sistema de soporte a la decisión basado en Machine Learning explicable para PyMEs de software que recomienda los Top-3 integrantes ideales para cada tarea con probabilidades calibradas y transparencia SHAP.',
+      category: 'data',
+      image: '/images/usal_ml_cover.png',
+      tags: ['Python', 'LightGBM', 'SHAP', 'scikit-learn', 'XGBoost', 'Streamlit', 'Machine Learning'],
+      features: [
+        'Recomendaciones Top-3 con 99,41% de precisión Top-3 y 84,12% de exactitud en validación cruzada con LightGBM',
+        'Explicabilidad SHAP local y global para que el Director de Proyectos audite el porqué de cada sugerencia',
+        'Evaluación rigurosa sin data leakage y validación temporal sobre 680 registros históricos de esfuerzo',
+        'Aplicación web interactiva en Streamlit modernizada desde la tesis original en R (2020) a Python v2.0'
+      ],
+      caseStudy: {
+        problem: 'Las PyMEs de software suelen asignar tareas de forma intuitiva, generando cuellos de botella y desajustes de perfil, mientras que los líderes desconfían de modelos de IA tipo caja negra.',
+        contribution: 'Modernicé mi tesis de Ingeniería en Informática (USAL) de R (v1.0) a una plataforma modular en Python v2.0, comparando 6 algoritmos sin data leakage y creando la interfaz interactiva en Streamlit con SHAP.',
+        solution: 'Desarrollé un pipeline reproducible con scikit-learn y LightGBM que entrega rankings Top-3 calibrados, explicabilidad visual SHAP y evaluación cronológica para medir escenarios reales de cold-start.',
+        result: 'Incremento de la exactitud de 79,56% (baseline R 2020) a 84,12% con 99,41% en Top-3, demostrando empíricamente la importancia del reentrenamiento periódico y la supervisión humana.'
+      },
+      githubUrl: URLS.usalMlPm.github
+    },
     {
       id: 'digigym',
       title: 'DigiGYM - El Gimnasio Inteligente',
