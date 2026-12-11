@@ -23,6 +23,9 @@ export interface Project {
 
 // Shared URLs
 const URLS = {
+  repoStandardizer: {
+    github: 'https://github.com/nicolassnider/repo-standardizer-public'
+  },
   pulseNotify: {
     github: 'https://github.com/nicolassnider/dotnet_react_notifications-public'
   },
@@ -68,6 +71,27 @@ const URLS = {
 
 export const projects: Record<'en' | 'es', Project[]> = {
   en: [
+    {
+      id: 'repo-standardizer',
+      title: 'Repo Standardizer — Multi-Repo Audit & AI Platform',
+      summary: 'Privacy-first local CLI and read-only web dashboard for auditing and standardizing multi-stack repositories using deterministic rules, local Ollama AI reviews, MongoDB history, and safe human-in-the-loop remediation.',
+      category: 'devops',
+      image: '/images/repo_standardizer_cover.png',
+      tags: ['Python', 'FastAPI', 'Ollama', 'MongoDB', 'Docker', 'CLI', 'DevOps'],
+      features: [
+        'Hybrid auditing separating deterministic linter/config findings from private local Ollama LLM recommendations',
+        'Human-in-the-loop safe remediation with versioned plans, dry-run previews, diff approvals, and isolated Git branches',
+        'Read-only FastAPI web dashboard backed by containerized MongoDB 7 for filtering historical audit runs by stack and status',
+        'Security-by-default local architecture strictly bound to localhost with read-only repository mounts'
+      ],
+      caseStudy: {
+        problem: 'Maintaining consistent linters, configurations, and documentation across dozens of multi-stack repositories leads to configuration drift, while sending private codebases to cloud AI tools creates confidentiality risks.',
+        contribution: 'Architected the modular Python CLI, unified audit schema, containerized MongoDB persistence layer, read-only FastAPI web dashboard, and guided safe-repair workflow with verification gates.',
+        solution: 'Combined repeatable deterministic rules with local Ollama semantic reviews, persisting full run histories in MongoDB 7 and gating all file modifications behind dry-run plans, human confirmation, and isolated branches.',
+        result: 'Delivered 100% private multi-repo observability and automated hygiene enforcement across diverse stacks with zero cloud data leakage and auditable historical tracking.'
+      },
+      githubUrl: URLS.repoStandardizer.github
+    },
     {
       id: 'pulse-notify',
       title: 'PulseNotify — Real-Time Social Notifications',
@@ -343,6 +367,27 @@ export const projects: Record<'en' | 'es', Project[]> = {
     }
   ],
   es: [
+    {
+      id: 'repo-standardizer',
+      title: 'Repo Standardizer — Auditoría Multi-Repo e IA Local',
+      summary: 'Plataforma local orientada a la privacidad con CLI y dashboard web de solo lectura para auditar y estandarizar repositorios multi-stack mediante reglas determinísticas, IA local con Ollama, historial en MongoDB y reparación segura supervisada.',
+      category: 'devops',
+      image: '/images/repo_standardizer_cover.png',
+      tags: ['Python', 'FastAPI', 'Ollama', 'MongoDB', 'Docker', 'CLI', 'DevOps'],
+      features: [
+        'Auditoría híbrida que separa hallazgos determinísticos de recomendaciones semánticas generadas localmente con Ollama',
+        'Flujo de reparación segura con planes versionados, previsualización dry-run, aprobación humana y ramas Git aisladas',
+        'Dashboard web de solo lectura en FastAPI sobre MongoDB 7 en Docker para consultar y filtrar el historial por stack y estado',
+        'Arquitectura local segura por defecto restringida a localhost y con montajes de repositorios en modo solo lectura'
+      ],
+      caseStudy: {
+        problem: 'Mantener linters, configuraciones y documentación homogéneas en decenas de repositorios multi-stack genera deriva técnica, mientras que enviar código privado a servicios de IA en la nube expone datos confidenciales.',
+        contribution: 'Diseñé e implementé la arquitectura modular en Python, el modelo unificado de auditorías, la persistencia en MongoDB contenerizado, el dashboard web de solo lectura en FastAPI y el flujo guiado de reparación segura.',
+        solution: 'Combiné verificaciones determinísticas reproducibles con análisis semántico local en Ollama, persistiendo el historial completo en MongoDB 7 y resguardando cada cambio con dry-run, confirmación humana y ramas dedicadas.',
+        result: 'Observabilidad 100% privada sobre múltiples repositorios y estandarización automatizada con cero fuga de datos a la nube y trazabilidad histórica auditable.'
+      },
+      githubUrl: URLS.repoStandardizer.github
+    },
     {
       id: 'pulse-notify',
       title: 'PulseNotify — Notificaciones Sociales en Tiempo Real',
