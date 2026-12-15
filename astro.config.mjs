@@ -9,7 +9,18 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://nicolassnider.github.io',
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    sitemap({
+      i18n: {
+        defaultLocale: 'en',
+        locales: {
+          en: 'en',
+          es: 'es'
+        }
+      }
+    })
+  ],
   i18n: {
     defaultLocale: "en",
     locales: ["en", "es"],

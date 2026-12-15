@@ -1,5 +1,10 @@
 export const ui = {
   en: {
+    'meta.titleSuffix': '.NET, Python & Fullstack Software Engineer',
+    'meta.description': 'Software Engineer specializing in .NET, Python/FastAPI, React, Astro, MongoDB, PostgreSQL, Docker, and privacy-first Local AI & ML solutions.',
+    'meta.keywords': 'Nicolas Snider, .NET Developer, Software Engineer, C#, ASP.NET Core, Python, FastAPI, React, Astro, TypeScript, MongoDB, PostgreSQL, Docker, Local AI, Ollama, Machine Learning, Clean Architecture, Fullstack Developer',
+    'meta.ogImageAlt': 'Nicolas Snider — .NET, Python & Fullstack Software Engineer Portfolio',
+    'meta.siteName': 'Nicolas Snider Portfolio',
     'a11y.skipToContent': 'Skip to main content',
     'a11y.scrollToTop': 'Scroll to top',
     'a11y.openMenu': 'Open navigation menu',
@@ -52,10 +57,15 @@ export const ui = {
     'nav.menu': 'Menu',
     'nav.close': 'Close',
     'footer.builtWith': 'Built with Astro, React & Tailwind CSS',
-    'footer.lastUpdated': 'Last updated: November 2026',
+    'footer.lastUpdated': 'Last updated: December 2026',
     'footer.rights': 'All rights reserved.'
   },
   es: {
+    'meta.titleSuffix': 'Ingeniero de Software .NET, Python y Fullstack',
+    'meta.description': 'Ingeniero de Software especializado en .NET, Python/FastAPI, React, Astro, MongoDB, PostgreSQL, Docker y soluciones de IA local y Machine Learning.',
+    'meta.keywords': 'Nicolas Snider, Desarrollador .NET, Ingeniero de Software, C#, ASP.NET Core, Python, FastAPI, React, Astro, TypeScript, MongoDB, PostgreSQL, Docker, IA Local, Ollama, Machine Learning, Clean Architecture, Desarrollador Fullstack',
+    'meta.ogImageAlt': 'Nicolas Snider — Portafolio de Ingeniero de Software .NET, Python y Fullstack',
+    'meta.siteName': 'Portafolio de Nicolas Snider',
     'a11y.skipToContent': 'Saltar al contenido principal',
     'a11y.scrollToTop': 'Volver arriba',
     'a11y.openMenu': 'Abrir menú de navegación',
@@ -108,7 +118,7 @@ export const ui = {
     'nav.menu': 'Menú',
     'nav.close': 'Cerrar',
     'footer.builtWith': 'Construido con Astro, React y Tailwind CSS',
-    'footer.lastUpdated': 'Última actualización: Noviembre de 2026',
+    'footer.lastUpdated': 'Última actualización: Diciembre de 2026',
     'footer.rights': 'Todos los derechos reservados.'
   }
 } as const;
