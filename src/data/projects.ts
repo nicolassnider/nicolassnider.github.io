@@ -23,6 +23,9 @@ export interface Project {
 
 // Shared URLs
 const URLS = {
+  guitaGpt: {
+    github: 'https://github.com/nicolassnider/guita-gpt_public'
+  },
   repoStandardizer: {
     github: 'https://github.com/nicolassnider/repo-standardizer-public'
   },
@@ -71,6 +74,27 @@ const URLS = {
 
 export const projects: Record<'en' | 'es', Project[]> = {
   en: [
+    {
+      id: 'guita-gpt',
+      title: 'GuitaGPT — Privacy-First Personal & Household AI Finance',
+      summary: 'Privacy-first local-AI financial platform for organizing multi-currency personal, household, and property expenses (MXN, ARS, USD) with deterministic .NET 10 analytics, immutable receipt evidence, MongoDB Vector Search, and local Ollama Q&A.',
+      category: 'web',
+      image: '/images/guita_gpt_cover.png',
+      tags: ['.NET 10', 'Astro', 'React 19', 'MongoDB', 'Ollama', 'Clean Architecture', 'TypeScript', 'Docker'],
+      features: [
+        'Strict workspace isolation (Personal, Household, Property) with configurable time zones and per-space RBAC',
+        '100% deterministic multi-currency analytics (MXN, ARS, USD) computed in .NET 10 with decoupled USD FX parity',
+        'Local Ollama natural-language Q&A via space-scoped MongoDB Vector Search with source citations and private history',
+        'Human-in-the-loop CSV/PDF ingestion storing immutable original receipts with SHA-256 hashes and soft-delete audit trails'
+      ],
+      caseStudy: {
+        problem: 'Managing personal, shared household, and cross-border property finances across multiple currencies exposes major limitations in traditional budgeting tools, while cloud AI tools pose severe privacy risks and unreliable financial math.',
+        contribution: 'Defined the domain business rules, multi-space security and isolation model, Clean Architecture .NET 10 backend foundation, Astro 7 + React 19 interface, and iterative v1.0 delivery roadmap.',
+        solution: 'Separated 100% deterministic backend accounting and multi-currency USD parity from read-only local Ollama inference, pairing space-scoped MongoDB Vector Search with immutable SHA-256 receipt storage and human-confirmed CSV/PDF ingestion.',
+        result: 'Established a privacy-by-design financial architecture with zero cloud AI data leakage, explicit dependency degradation, and decoupled testability across .NET 10 and Astro/React.'
+      },
+      githubUrl: URLS.guitaGpt.github
+    },
     {
       id: 'repo-standardizer',
       title: 'Repo Standardizer — Multi-Repo Audit & AI Platform',
@@ -367,6 +391,27 @@ export const projects: Record<'en' | 'es', Project[]> = {
     }
   ],
   es: [
+    {
+      id: 'guita-gpt',
+      title: 'GuitaGPT — Finanzas Personales y del Hogar con IA Local',
+      summary: 'Plataforma financiera orientada a la privacidad para organizar gastos multimoneda personales, del hogar y de propiedades (MXN, ARS, USD) con analítica determinística en .NET 10, evidencias inmutables, MongoDB Vector Search y consultas con Ollama local.',
+      category: 'web',
+      image: '/images/guita_gpt_cover.png',
+      tags: ['.NET 10', 'Astro', 'React 19', 'MongoDB', 'Ollama', 'Clean Architecture', 'TypeScript', 'Docker'],
+      features: [
+        'Aislamiento estricto por espacios (Personal, Hogar, Propiedad) con zonas horarias configurables y permisos RBAC',
+        'Analítica multimoneda 100% determinística (MXN, ARS, USD) calculada en .NET 10 con paridad USD desacoplada',
+        'Consultas en lenguaje natural con Ollama local y MongoDB Vector Search filtrado por espacio, citas e historial privado',
+        'Ingesta asistida de CSV y PDF con confirmación humana, resguardo inmutable SHA-256 y borrado lógico auditable'
+      ],
+      caseStudy: {
+        problem: 'Administrar finanzas personales, compartidas del hogar y propiedades en distintos países y monedas supera a las planillas tradicionales, mientras que las herramientas de IA en la nube exponen datos sensibles y fallan en cálculos exactos.',
+        contribution: 'Definí las reglas de negocio de dominio, el modelo de aislamiento y permisos multiespacio, la base backend Clean Architecture en .NET 10, la interfaz en Astro 7 + React 19 y el plan iterativo hacia la v1.0.',
+        solution: 'Separé los cálculos contables determinísticos y la paridad USD en el backend de la inferencia local de solo lectura con Ollama, combinando búsqueda vectorial acotada por espacio, archivos inmutables con SHA-256 y revisión humana en CSV/PDF.',
+        result: 'Consolidó una arquitectura financiera privada por diseño, con cero fuga de datos a la nube, degradación explícita por subsistema y pruebas automatizadas desacopladas en .NET 10 y Astro/React.'
+      },
+      githubUrl: URLS.guitaGpt.github
+    },
     {
       id: 'repo-standardizer',
       title: 'Repo Standardizer — Auditoría Multi-Repo e IA Local',
