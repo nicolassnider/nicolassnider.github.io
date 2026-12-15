@@ -27,19 +27,26 @@ export default function Skills({ lang }: I18nProps) {
               </h3>
 
               <div className="space-y-5">
-                {category.skills.map((skill, skillIdx) => (
-                  <div key={skillIdx} className="space-y-1.5">
-                    <div className="flex justify-between items-center text-xs md:text-sm">
+                {category.skills.map((skill) => (
+                  <div key={skill.name} className="space-y-1.5">
+                    <div className="flex justify-between items-center gap-2 text-xs md:text-sm">
                       <span className="font-semibold text-gray-800 dark:text-gray-200">
                         {skill.name}
                       </span>
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/50 dark:border-indigo-800/50">
+                      <span className="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/50 dark:border-indigo-800/50">
                         {t[skill.levelKey]}
                       </span>
                     </div>
 
                     {/* Progress Bar */}
-                    <div className="w-full h-2 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden">
+                    <div
+                      role="progressbar"
+                      aria-label={skill.name}
+                      aria-valuenow={skill.percentage}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      className="w-full h-2 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden"
+                    >
                       <div
                         className="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 dark:from-blue-400 dark:to-indigo-500 transition-all duration-700 ease-out"
                         style={{ width: `${skill.percentage}%` }}

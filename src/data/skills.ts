@@ -16,44 +16,46 @@ export const skillCategories: Record<'en' | 'es', SkillCategory[]> = {
       id: 'backend',
       title: 'Backend & Architecture',
       skills: [
-        { name: '.NET (Core / Framework / C#)', levelKey: 'skills.mastery.advanced', percentage: 95 },
-        { name: 'RESTful APIs & Microservices', levelKey: 'skills.mastery.advanced', percentage: 92 },
-        { name: 'Database Design & SQL (SQL Server / PostgreSQL)', levelKey: 'skills.mastery.advanced', percentage: 90 },
-        { name: 'SOLID Principles & Design Patterns', levelKey: 'skills.mastery.advanced', percentage: 95 },
-        { name: 'Unit & Integration Testing', levelKey: 'skills.mastery.proficient', percentage: 85 }
+        { name: '.NET & C# (.NET 10, ASP.NET Core, Framework)', levelKey: 'skills.mastery.advanced', percentage: 95 },
+        { name: 'RESTful APIs, Microservices & Real-Time (SignalR)', levelKey: 'skills.mastery.advanced', percentage: 92 },
+        { name: 'Python & FastAPI (Async APIs, Pydantic)', levelKey: 'skills.mastery.proficient', percentage: 88 },
+        { name: 'Databases: SQL Server, PostgreSQL & MongoDB', levelKey: 'skills.mastery.advanced', percentage: 92 },
+        { name: 'Clean Architecture, SOLID & Design Patterns', levelKey: 'skills.mastery.advanced', percentage: 95 },
+        { name: 'Automated Testing (xUnit, pytest, Integration)', levelKey: 'skills.mastery.proficient', percentage: 86 }
       ]
     },
     {
       id: 'frontend',
       title: 'Frontend & UI',
       skills: [
-        { name: 'React & Vite', levelKey: 'skills.mastery.advanced', percentage: 90 },
-        { name: 'Astro & Static Sites', levelKey: 'skills.mastery.advanced', percentage: 90 },
-        { name: 'TypeScript & JavaScript', levelKey: 'skills.mastery.proficient', percentage: 88 },
+        { name: 'React 19 & Vite', levelKey: 'skills.mastery.advanced', percentage: 90 },
+        { name: 'Astro (Islands Architecture & Static Sites)', levelKey: 'skills.mastery.advanced', percentage: 90 },
+        { name: 'TypeScript & JavaScript', levelKey: 'skills.mastery.advanced', percentage: 90 },
         { name: 'Tailwind CSS', levelKey: 'skills.mastery.advanced', percentage: 92 },
-        { name: 'Responsive UI/UX & Accessibility', levelKey: 'skills.mastery.proficient', percentage: 85 }
+        { name: 'State Management & Real-Time UI (Zustand, Optimistic UI)', levelKey: 'skills.mastery.proficient', percentage: 86 },
+        { name: 'Responsive UI/UX & Accessibility (a11y)', levelKey: 'skills.mastery.proficient', percentage: 85 }
       ]
     },
     {
       id: 'cloud-devops',
       title: 'Cloud, DevOps & Systems',
       skills: [
-        { name: 'Docker & Containerization', levelKey: 'skills.mastery.proficient', percentage: 85 },
-        { name: 'Firebase (Auth, Firestore, Realtime)', levelKey: 'skills.mastery.advanced', percentage: 90 },
-        { name: 'Linux Server Administration', levelKey: 'skills.mastery.proficient', percentage: 82 },
-        { name: 'Git & Gitflow Methodology', levelKey: 'skills.mastery.advanced', percentage: 92 },
-        { name: 'Nginx, Reverse Proxies & Tailscale', levelKey: 'skills.mastery.proficient', percentage: 84 }
+        { name: 'Docker & Docker Compose', levelKey: 'skills.mastery.proficient', percentage: 88 },
+        { name: 'Git, Gitflow & CI/CD (GitHub Actions, Netlify)', levelKey: 'skills.mastery.advanced', percentage: 92 },
+        { name: 'Firebase (Auth, Firestore, Realtime DB)', levelKey: 'skills.mastery.advanced', percentage: 90 },
+        { name: 'Linux, Nginx, Reverse Proxies & Tailscale', levelKey: 'skills.mastery.proficient', percentage: 84 },
+        { name: 'Observability & Monitoring (Prometheus, Grafana)', levelKey: 'skills.mastery.proficient', percentage: 82 }
       ]
     },
     {
       id: 'emerging',
-      title: 'AI, IoT & Specialized',
+      title: 'AI, Data & IoT',
       skills: [
-        { name: 'AI & LLMs (Gemini, Claude, Vertex AI)', levelKey: 'skills.mastery.proficient', percentage: 85 },
-        { name: 'Business Intelligence & Data Modeling (Looker Studio)', levelKey: 'skills.mastery.proficient', percentage: 86 },
-        { name: 'Python & Computer Vision (OpenCV)', levelKey: 'skills.mastery.proficient', percentage: 82 },
-        { name: 'IoT & Edge Computing', levelKey: 'skills.mastery.proficient', percentage: 80 },
-        { name: 'Home Automation (Home Assistant)', levelKey: 'skills.mastery.proficient', percentage: 88 }
+        { name: 'Local & Cloud LLMs (Ollama, Gemini, Claude, RAG / Vector Search)', levelKey: 'skills.mastery.proficient', percentage: 88 },
+        { name: 'Multi-Agent Systems & AI Workflows (LangGraph, HITL)', levelKey: 'skills.mastery.proficient', percentage: 84 },
+        { name: 'Machine Learning & Explainable AI (LightGBM, scikit-learn, SHAP)', levelKey: 'skills.mastery.proficient', percentage: 85 },
+        { name: 'BI, Data Pipelines & Analytics (Looker Studio, Streamlit)', levelKey: 'skills.mastery.proficient', percentage: 86 },
+        { name: 'Computer Vision, IoT & Home Automation (OpenCV, Home Assistant)', levelKey: 'skills.mastery.proficient', percentage: 84 }
       ]
     }
   ],
@@ -62,44 +64,46 @@ export const skillCategories: Record<'en' | 'es', SkillCategory[]> = {
       id: 'backend',
       title: 'Backend y Arquitectura',
       skills: [
-        { name: '.NET (Core / Framework / C#)', levelKey: 'skills.mastery.advanced', percentage: 95 },
-        { name: 'APIs RESTful y Microservicios', levelKey: 'skills.mastery.advanced', percentage: 92 },
-        { name: 'Diseño de Bases de Datos y SQL (SQL Server / PostgreSQL)', levelKey: 'skills.mastery.advanced', percentage: 90 },
-        { name: 'Principios SOLID y Patrones de Diseño', levelKey: 'skills.mastery.advanced', percentage: 95 },
-        { name: 'Pruebas Unitarias y de Integración', levelKey: 'skills.mastery.proficient', percentage: 85 }
+        { name: '.NET y C# (.NET 10, ASP.NET Core, Framework)', levelKey: 'skills.mastery.advanced', percentage: 95 },
+        { name: 'APIs RESTful, Microservicios y Tiempo Real (SignalR)', levelKey: 'skills.mastery.advanced', percentage: 92 },
+        { name: 'Python y FastAPI (APIs Asíncronas, Pydantic)', levelKey: 'skills.mastery.proficient', percentage: 88 },
+        { name: 'Bases de Datos: SQL Server, PostgreSQL y MongoDB', levelKey: 'skills.mastery.advanced', percentage: 92 },
+        { name: 'Clean Architecture, Principios SOLID y Patrones', levelKey: 'skills.mastery.advanced', percentage: 95 },
+        { name: 'Pruebas Automatizadas (xUnit, pytest, Integración)', levelKey: 'skills.mastery.proficient', percentage: 86 }
       ]
     },
     {
       id: 'frontend',
       title: 'Frontend y UI',
       skills: [
-        { name: 'React y Vite', levelKey: 'skills.mastery.advanced', percentage: 90 },
-        { name: 'Astro y Sitios Estáticos', levelKey: 'skills.mastery.advanced', percentage: 90 },
-        { name: 'TypeScript y JavaScript', levelKey: 'skills.mastery.proficient', percentage: 88 },
+        { name: 'React 19 y Vite', levelKey: 'skills.mastery.advanced', percentage: 90 },
+        { name: 'Astro (Arquitectura Islands y Sitios Estáticos)', levelKey: 'skills.mastery.advanced', percentage: 90 },
+        { name: 'TypeScript y JavaScript', levelKey: 'skills.mastery.advanced', percentage: 90 },
         { name: 'Tailwind CSS', levelKey: 'skills.mastery.advanced', percentage: 92 },
-        { name: 'UI/UX Responsivo y Accesibilidad', levelKey: 'skills.mastery.proficient', percentage: 85 }
+        { name: 'Gestión de Estado y UI en Tiempo Real (Zustand, UI Optimista)', levelKey: 'skills.mastery.proficient', percentage: 86 },
+        { name: 'UI/UX Responsivo y Accesibilidad (a11y)', levelKey: 'skills.mastery.proficient', percentage: 85 }
       ]
     },
     {
       id: 'cloud-devops',
       title: 'Cloud, DevOps y Sistemas',
       skills: [
-        { name: 'Docker y Contenerización', levelKey: 'skills.mastery.proficient', percentage: 85 },
-        { name: 'Firebase (Auth, Firestore, Realtime)', levelKey: 'skills.mastery.advanced', percentage: 90 },
-        { name: 'Administración de Servidores Linux', levelKey: 'skills.mastery.proficient', percentage: 82 },
-        { name: 'Git y Metodología Gitflow', levelKey: 'skills.mastery.advanced', percentage: 92 },
-        { name: 'Nginx, Proxies Inversos y Tailscale', levelKey: 'skills.mastery.proficient', percentage: 84 }
+        { name: 'Docker y Docker Compose', levelKey: 'skills.mastery.proficient', percentage: 88 },
+        { name: 'Git, Gitflow y CI/CD (GitHub Actions, Netlify)', levelKey: 'skills.mastery.advanced', percentage: 92 },
+        { name: 'Firebase (Auth, Firestore, Realtime DB)', levelKey: 'skills.mastery.advanced', percentage: 90 },
+        { name: 'Linux, Nginx, Proxies Inversos y Tailscale', levelKey: 'skills.mastery.proficient', percentage: 84 },
+        { name: 'Observabilidad y Monitoreo (Prometheus, Grafana)', levelKey: 'skills.mastery.proficient', percentage: 82 }
       ]
     },
     {
       id: 'emerging',
-      title: 'IA, IoT y Especializadas',
+      title: 'IA, Datos e IoT',
       skills: [
-        { name: 'IA y Modelos de Lenguaje (Gemini, Claude, Vertex AI)', levelKey: 'skills.mastery.proficient', percentage: 85 },
-        { name: 'Business Intelligence y Modelado de Datos (Looker Studio)', levelKey: 'skills.mastery.proficient', percentage: 86 },
-        { name: 'Python y Visión Artificial (OpenCV)', levelKey: 'skills.mastery.proficient', percentage: 82 },
-        { name: 'IoT y Edge Computing', levelKey: 'skills.mastery.proficient', percentage: 80 },
-        { name: 'Domótica (Home Assistant)', levelKey: 'skills.mastery.proficient', percentage: 88 }
+        { name: 'LLMs Locales y Cloud (Ollama, Gemini, Claude, RAG / Vector Search)', levelKey: 'skills.mastery.proficient', percentage: 88 },
+        { name: 'Sistemas Multi-Agente y Flujos IA (LangGraph, HITL)', levelKey: 'skills.mastery.proficient', percentage: 84 },
+        { name: 'Machine Learning e IA Explicable (LightGBM, scikit-learn, SHAP)', levelKey: 'skills.mastery.proficient', percentage: 85 },
+        { name: 'BI, Pipelines de Datos y Analítica (Looker Studio, Streamlit)', levelKey: 'skills.mastery.proficient', percentage: 86 },
+        { name: 'Visión Artificial, IoT y Domótica (OpenCV, Home Assistant)', levelKey: 'skills.mastery.proficient', percentage: 84 }
       ]
     }
   ]

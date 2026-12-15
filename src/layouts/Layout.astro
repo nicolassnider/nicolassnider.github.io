@@ -3,6 +3,7 @@ import '../styles/global.css';
 import { AUTHOR_NAME, AUTHOR_EMAIL, AUTHOR_GITHUB, AUTHOR_LINKEDIN } from '../config';
 import { ui } from '../data/ui';
 import { skills } from '../data/skills';
+import { academic, languages } from '../data/education';
 import type { I18nProps } from '../types';
 import AosInit from '../components/AosInit';
 import VisitCounter from '../components/VisitCounter';
@@ -12,50 +13,109 @@ type Props = I18nProps;
 
 const { lang } = Astro.props;
 const t = ui[lang];
+
+const baseUrl = Astro.site ?? Astro.url;
+const enUrl = new URL('/', baseUrl).toString();
+const esUrl = new URL('/es/', baseUrl).toString();
+const canonicalUrl = lang === 'es' ? esUrl : enUrl;
+const ogImageUrl = new URL('/images/og-image.png', baseUrl).toString();
+const avatarUrl = new URL('/images/avatar.png', baseUrl).toString();
+const pageTitle = `${AUTHOR_NAME} | ${t['meta.titleSuffix']}`;
+const ogLocale = lang === 'es' ? 'es_AR' : 'en_US';
+const ogAlternateLocale = lang === 'es' ? 'en_US' : 'es_AR';
+
+const personId = `${enUrl}#person`;
+const websiteId = `${enUrl}#website`;
+
+const structuredData = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "WebSite",
+			"@id": websiteId,
+			"url": enUrl,
+			"name": t['meta.siteName'],
+			"description": t['meta.description'],
+			"inLanguage": lang,
+			"publisher": { "@id": personId }
+		},
+		{
+			"@type": "ProfilePage",
+			"url": canonicalUrl,
+			"name": pageTitle,
+			"description": t['meta.description'],
+			"inLanguage": lang,
+			"isPartOf": { "@id": websiteId },
+			"mainEntity": { "@id": personId }
+		},
+		{
+			"@type": "Person",
+			"@id": personId,
+			"name": AUTHOR_NAME,
+			"url": canonicalUrl,
+			"jobTitle": t['hero.title'],
+			"description": t['meta.description'],
+			"image": avatarUrl,
+			"sameAs": [
+				AUTHOR_GITHUB,
+				AUTHOR_LINKEDIN
+			],
+			"alumniOf": {
+				"@type": "CollegeOrUniversity",
+				"name": academic[lang].institution
+			},
+			"knowsLanguage": languages[lang].map((item) => item.name),
+			"knowsAbout": skills[lang]
+		}
+	]
+};
 ---
 <!doctype html>
 <html lang={lang} class="scroll-smooth">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#f9fafb" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#030712" media="(prefers-color-scheme: dark)" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
 		<link rel="icon" href="/favicon.ico?v=2" />
 		<meta name="generator" content={Astro.generator} />
-		<title>{AUTHOR_NAME} | {t['hero.title']}</title>
-		<meta name="description" content={t['hero.description']} />
+		<title>{pageTitle}</title>
+		<meta name="description" content={t['meta.description']} />
+		<meta name="keywords" content={t['meta.keywords']} />
 		<meta name="author" content={AUTHOR_NAME} />
-		
+		<meta name="robots" content="index, follow" />
+
+		<!-- Canonical & Bilingual Alternates -->
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="es" href={esUrl} />
+		<link rel="alternate" hreflang="x-default" href={enUrl} />
+
 		<!-- Open Graph / Facebook -->
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content={Astro.url} />
-		<meta property="og:title" content={`${AUTHOR_NAME} | ${t['hero.title']}`} />
-		<meta property="og:description" content={t['hero.description']} />
-		<meta property="og:image" content={new URL('/images/og-image.png', Astro.url)} />
+		<meta property="og:site_name" content={t['meta.siteName']} />
+		<meta property="og:locale" content={ogLocale} />
+		<meta property="og:locale:alternate" content={ogAlternateLocale} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={t['meta.description']} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:alt" content={t['meta.ogImageAlt']} />
+		<meta property="og:image:width" content="3024" />
+		<meta property="og:image:height" content="1376" />
+		<meta property="og:image:type" content="image/png" />
 
 		<!-- Twitter -->
-		<meta property="twitter:card" content="summary_large_image" />
-		<meta property="twitter:url" content={Astro.url} />
-		<meta property="twitter:title" content={`${AUTHOR_NAME} | ${t['hero.title']}`} />
-		<meta property="twitter:description" content={t['hero.description']} />
-		<meta property="twitter:image" content={new URL('/images/og-image.png', Astro.url)} />
-		
-		<!-- Canonical URL -->
-		<link rel="canonical" href={Astro.url} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:url" content={canonicalUrl} />
+		<meta name="twitter:title" content={pageTitle} />
+		<meta name="twitter:description" content={t['meta.description']} />
+		<meta name="twitter:image" content={ogImageUrl} />
+		<meta name="twitter:image:alt" content={t['meta.ogImageAlt']} />
 
 		<!-- JSON-LD Structured Data -->
-		<script type="application/ld+json" set:html={JSON.stringify({
-			"@context": "https://schema.org",
-			"@type": "Person",
-			"name": AUTHOR_NAME,
-			"url": Astro.url,
-			"jobTitle": t['hero.title'],
-			"image": new URL('/images/avatar.png', Astro.url).toString(),
-			"sameAs": [
-				AUTHOR_GITHUB,
-				AUTHOR_LINKEDIN
-			],
-			"knowsAbout": skills[lang]
-		})} />
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 	</head>
 	<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 min-h-screen flex flex-col font-sans relative selection:bg-blue-500/30">
 		<!-- Accessible Skip to Content Link -->
